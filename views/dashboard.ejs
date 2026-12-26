@@ -418,6 +418,7 @@
   </style>
 </head>
 
+<% const moveEnabled = (typeof nodeMoveEnabled !== 'undefined' && nodeMoveEnabled); %>
 <body class="bg-gray-50 text-gray-900 transition-colors duration-300">
   <!-- Dark Mode Initialization (prevents flash) -->
   <script>
@@ -430,10 +431,10 @@
     })();
   </script>
   <header class="bg-[#052049] text-white transition-colors duration-300">
-    <div class="max-w-5xl mx-auto px-4 py-4 relative flex items-center gap-3">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
       <a href="https://hydra.newpaltz.edu/"><img id="hydra-cat" src="https://hydra.newpaltz.edu/SUNYCAT.png" alt="Hydra" class="h-8 w-8 rounded cursor-pointer select-none" /></a>
-      <h1 class="text-xl font-semibold">SUNY New Paltz - Hydra</h1>
-      <div class="absolute top-4 right-4 flex items-center gap-2">
+      <h1 class="text-lg sm:text-xl font-semibold truncate">SUNY New Paltz - Hydra</h1>
+      <div class="ml-auto flex items-center gap-2 shrink-0">
         <% if (typeof isAdmin !== 'undefined' && isAdmin) { %>
         <!-- Whitelist Management Button (Admin Only) -->
         <button id="whitelist-btn" onclick="openWhitelistModal()"
@@ -495,34 +496,24 @@
   <% } %>
 
   <main class="max-w-5xl mx-auto px-4 py-6">
-    <div class="bg-white rounded shadow p-6">
-      <div class="border-b pb-4 mb-4 flex items-start justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-semibold text-[#052049]">Welcome, <%= user.firstName %>
-              <%= user.lastName %>
-          </h2>
-          <p class="mt-1"><span class="font-semibold">Email:</span>
-            <%= user.email %>
-          </p>
-          <p><span class="font-semibold">Username:</span>
-            <%= user.displayName %>
+    <div class="bg-white rounded-lg shadow p-4 sm:p-6">
+      <div class="border-b pb-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 class="text-2xl font-semibold text-[#052049]">Welcome, <%= user.firstName %> <%= user.lastName %></h2>
+          <p class="mt-1 text-sm text-gray-600 break-words">
+            <i class="fas fa-envelope text-gray-400"></i> <%= user.email %>
+            <span class="mx-2 text-gray-300">|</span>
+            <i class="fas fa-user text-gray-400"></i> <%= user.displayName %>
           </p>
         </div>
-        <div class="shrink-0">
-          <a href="/logout?returnTo=https://hydra.newpaltz.edu/dashboard"
-            class="inline-flex items-center px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700">Logout</a>
-        </div>
+        <a href="/logout?returnTo=https://hydra.newpaltz.edu/dashboard"
+          class="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-100">
+          <i class="fas fa-sign-out-alt"></i> Logout</a>
       </div>
-
-      <div class="mb-6">
-        <h3 class="text-lg font-semibold">Authentication Status</h3>
-        <p><span class="font-semibold">Status:</span> <span class="text-green-600 font-bold">Logged In</span></p>
-      </div>
-
 
       <!-- Tabs -->
       <div>
-        <div class="flex border-b mb-4" role="tablist">
+        <div class="flex border-b mb-5 overflow-x-auto whitespace-nowrap" role="tablist">
           <button id="tab-containers" class="px-4 py-2 -mb-px border-b-2 border-[#052049] text-[#052049] font-medium"
             data-target="#panel-containers">Containers</button>
           <button id="tab-openwebui" class="px-4 py-2 text-gray-600 hover:text-gray-900"
@@ -690,18 +681,18 @@
       </div>
 
       <section id="panel-containers">
-        <h3 class="text-xl font-semibold mb-4">Student Container</h3>
-        <p class="text-gray-700 mb-4">Manage your personal development container with VS Code, Jupyter, and custom port routing.</p>
+        <h3 class="text-xl font-semibold">Student Container</h3>
+        <p class="text-sm text-gray-600 mb-4">Your personal development environment: VS Code, Jupyter and custom port routing.</p>
 
         <!-- Container Status Section -->
-        <div id="container-status-section" class="mb-6 border rounded p-4 bg-gray-50">
+        <div id="container-status-section" class="mb-6 border rounded-lg p-4 bg-gray-50">
           <div class="flex items-center justify-between mb-3">
-            <h4 class="text-lg font-semibold"><i class="fas fa-server"></i> Container Status</h4>
+            <h4 class="text-lg font-semibold"><i class="fas fa-server text-gray-500"></i> Container Status</h4>
             <span id="container-state-badge" class="px-3 py-1 rounded text-sm font-medium"></span>
           </div>
           <!-- Resource Info Display -->
           <div id="container-resources" class="hidden mb-4 p-3 bg-white rounded border">
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 sm:gap-3 text-xs sm:text-sm">
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <div class="flex items-center gap-2">
                 <i class="fas fa-microchip text-blue-500"></i>
                 <span><strong id="res-cpu">-</strong> CPU cores</span>
@@ -727,6 +718,7 @@
                 <span id="res-duration">-</span>
               </div>
             </div>
+<div data-feature="node-move"<% if (!moveEnabled) { %> class="hidden" aria-hidden="true"<% } %>>
             <!-- Migration Banner -->
             <div id="migration-banner" class="hidden mt-3 p-3 bg-gradient-to-r from-purple-50 to-blue-50 rounded border border-purple-200">
               <div class="flex items-center justify-between">
@@ -760,6 +752,7 @@
                 </button>
               </div>
             </div>
+</div>
             <!-- RESOURCE-DRIFT-WARNING-START -->
             <div id="resource-drift-banner" class="hidden mt-3 p-3 bg-amber-50 border border-amber-200 rounded">
               <p class="text-sm font-semibold text-amber-900 mb-1">
@@ -780,41 +773,41 @@
             </button>
           </div>
           <div id="container-controls" class="hidden">
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button onclick="startContainer()" id="start-btn"
-                class="relative group px-3 py-2 rounded bg-green-600 text-white hover:bg-green-700 text-sm">
+                class="relative group px-3 py-2 rounded bg-green-600 text-white hover:bg-green-700 text-sm font-medium">
                 <i class="fas fa-play"></i> Start
                 <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">Idle containers (no CPU for 24h) are auto-reduced; stopped after 30 days idle</span>
               </button>
               <button onclick="stopContainer()" id="stop-btn"
-                class="relative group px-3 py-2 rounded bg-red-600 text-white hover:bg-red-700 text-sm">
+                class="relative group px-3 py-2 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 text-sm font-medium">
                 <i class="fas fa-stop"></i> Stop
                 <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">Files are preserved. Uses no resources while stopped.</span>
               </button>
               <button onclick="restartContainer()" id="restart-btn"
-                class="relative group px-3 py-2 rounded bg-orange-500 text-white hover:bg-orange-600 text-sm">
+                class="relative group px-3 py-2 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 text-sm font-medium">
                 <i class="fas fa-sync-alt"></i> Restart
                 <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">Stops and restarts your container.</span>
               </button>
               <button onclick="openLogs()" id="logs-btn"
-                class="relative group px-3 py-2 rounded bg-gray-600 text-white hover:bg-gray-700 text-sm">
+                class="relative group px-3 py-2 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 text-sm font-medium">
                 <i class="fas fa-file-alt"></i> Logs
                 <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">View recent container output and errors.</span>
               </button>
               <button onclick="openTerminal()" id="terminal-btn"
-                class="relative group px-3 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 text-sm">
+                class="relative group px-3 py-2 rounded bg-blue-600 text-white hover:bg-blue-700 text-sm font-medium">
                 <i class="fas fa-terminal"></i> Terminal
                 <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">Open a web terminal inside your container.</span>
               </button>
               <button onclick="showWipeModal()" id="wipe-btn"
-                class="relative group px-3 py-2 rounded bg-yellow-500 text-white hover:bg-yellow-600 text-sm">
-                <i class="fas fa-exclamation-triangle"></i> Wipe
+                class="relative group sm:ml-auto px-3 py-2 rounded border border-red-300 bg-white text-red-700 hover:bg-red-50 text-sm font-medium">
+                <i class="fas fa-trash-alt"></i> Wipe
                 <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">Permanently delete ALL files and reset. Cannot be undone!</span>
               </button>
               <button onclick="showResourceModal()" id="resource-config-btn"
                 class="relative group px-3 py-2 rounded bg-purple-600 text-white hover:bg-purple-700 text-sm">
                 <i class="fas fa-cog"></i> Configure
-                <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">Change node, CPU, memory, GPU, and storage.</span>
+                <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 rounded bg-gray-900 px-2 py-1 text-xs text-white text-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"><%= moveEnabled ? 'Change node, CPU, memory, GPU, and storage.' : 'Change CPU, memory and storage.' %></span>
               </button>
             </div>
           </div>
@@ -998,6 +991,7 @@
               </div>
             </div>
 
+<div data-feature="node-move"<% if (!moveEnabled) { %> class="hidden" aria-hidden="true"<% } %>>
             <!-- Auto-Recommendation Banner -->
             <div id="recommendation-banner" class="bg-blue-50 border border-blue-200 rounded p-3 mb-4 hidden">
               <div class="flex items-start gap-2">
@@ -1060,6 +1054,7 @@
               </div>
             </div>
 
+</div>
             <form id="resource-config-form" class="space-y-4">
               <!-- Target Node (hidden, controlled by cards) -->
               <input type="hidden" id="target-node" value="hydra">
@@ -1081,6 +1076,7 @@
                 </p>
               </div>
 
+<div data-feature="node-move"<% if (!moveEnabled) { %> class="hidden" aria-hidden="true"<% } %>>
               <!-- Selected Node Display -->
               <div class="bg-purple-50 border border-purple-200 rounded p-3">
                 <div class="flex items-center justify-between">
@@ -1095,6 +1091,7 @@
                 </div>
               </div>
 
+</div>
               <!-- RAM -->
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">RAM Limit</label>
@@ -1124,6 +1121,7 @@
                 <p class="text-xs text-gray-500 mt-1">CPU bursts above this limit when the server isn't busy</p>
               </div>
 
+<div data-feature="node-move"<% if (!moveEnabled) { %> class="hidden" aria-hidden="true"<% } %>>
               <!-- GPU Preset (only shown for GPU nodes, auto-selected by node) -->
               <div id="gpu-preset-section" class="hidden">
                 <label class="block text-sm font-medium text-gray-700 mb-1">GPU Configuration</label>
@@ -1142,6 +1140,7 @@
                 <p class="text-xs text-gray-500 mt-1">GPU presets override RAM/CPU selections above. Requires admin approval.</p>
               </div>
 
+</div>
               <!-- Storage Tier -->
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Storage</label>
@@ -1156,6 +1155,7 @@
                 </select>
               </div>
 
+<div data-feature="node-move"<% if (!moveEnabled) { %> class="hidden" aria-hidden="true"<% } %>>
               <!-- Duration (Days) -->
               <div id="duration-section">
                 <label class="block text-sm font-medium text-gray-700 mb-1">
@@ -1175,6 +1175,7 @@
                 </p>
               </div>
 
+</div>
               <!-- Reason (for approval requests) -->
               <div id="reason-section" class="hidden">
                 <label class="block text-sm font-medium text-gray-700 mb-1">Reason for Request</label>
@@ -1224,7 +1225,7 @@
         </div>
 
         <!-- Essential Services Section -->
-        <div id="services-section" class="mb-6 border rounded p-4 hidden">
+        <div id="services-section" class="mb-6 border rounded-lg p-4 hidden">
           <h4 class="text-lg font-semibold mb-3"><i class="fas fa-cogs"></i> Essential Services</h4>
           <div class="space-y-3">
             <div class="flex items-center justify-between border-b pb-3">
@@ -1402,7 +1403,7 @@
         </div>
 
         <!-- Port Routing Section -->
-        <div id="routing-section" class="mb-6 border rounded p-4 hidden">
+        <div id="routing-section" class="mb-6 border rounded-lg p-4 hidden">
           <h4 class="text-lg font-semibold mb-3"><i class="fas fa-route"></i> Port Routing</h4>
           <div class="overflow-x-auto mb-4">
             <table class="w-full text-sm">
@@ -1779,7 +1780,7 @@ Assets load from /                 Assets load from /students/.../myapp/_nuxt/
         </div>
 
         <!-- Server Status Section (Collapsible) -->
-        <details id="server-status-section" class="mb-6 border rounded hidden group">
+        <details id="server-status-section" class="mb-6 border rounded-lg hidden group">
           <summary class="p-4 cursor-pointer hover:bg-gray-50 flex items-center justify-between">
             <h4 class="text-lg font-semibold">
               <i class="fas fa-server text-purple-600"></i> Cluster Status
@@ -2164,6 +2165,7 @@ volumes:
                 <i class="fas fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
               </summary>
               <div class="px-4 pb-4 text-sm text-gray-600">
+<% if (moveEnabled) { %>
                 <p class="mb-2">Click <strong>Configure</strong> and select a GPU node:</p>
                 <ul class="list-disc list-inside space-y-1 ml-2 mb-2">
                   <li><strong>Chimera</strong> — 3x NVIDIA RTX 3090 (24GB VRAM each, 72GB total). Shared with the AI chat service.</li>
@@ -2171,6 +2173,9 @@ volumes:
                 </ul>
                 <p class="mb-2">GPU requests require admin approval. Once approved, a migration banner will appear — click <strong>Migrate Now</strong> to move your container, or <strong>Decline</strong> if you change your mind.</p>
                 <p class="mb-2">GPU access is time-limited (you choose 1 day to 3 months). When the duration expires, your container automatically moves back to Hydra and your files are preserved. You can also move back manually at any time.</p>
+<% } else { %>
+                <p class="mb-2">Moving containers to the GPU machines is paused for now. If your coursework needs a GPU, ask your instructor or the CS lab admins. You can still change CPU, RAM and storage with <strong>Configure</strong>.</p>
+<% } %>
               </div>
             </details>
             <details class="group">
@@ -2202,7 +2207,7 @@ volumes:
                   <tr class="border-b"><td class="p-1">Chimera</td><td class="p-1">3x RTX 3090 (72GB VRAM)</td><td class="p-1">GPU inference</td></tr>
                   <tr><td class="p-1">Cerberus</td><td class="p-1">2x RTX 5090 (64GB VRAM)</td><td class="p-1">GPU training</td></tr>
                 </table>
-                <p class="mt-2">All students start on Hydra. GPU nodes require approval via Configure.</p>
+                <p class="mt-2">All students start on Hydra. GPU nodes require admin approval.</p>
               </div>
             </details>
           </div>
@@ -3235,7 +3240,7 @@ volumes:
 
       // Decline GPU approval (cancel before migrating)
       window.declineGpuApproval = async function() {
-        if (!confirm('Decline GPU access? You can request it again later from Configure.')) return;
+        if (!confirm('Decline GPU access? You can request it again later.')) return;
         try {
           const res = await fetch('/dashboard/api/containers/decline-gpu', { method: 'POST' });
           if (handleAuthError(res)) return;
@@ -3380,6 +3385,8 @@ volumes:
       let pendingRequestId = null;
       let currentRecommendation = null;
       let selectedNode = 'hydra';
+      const NODE_MOVE_ENABLED_UI = <%= moveEnabled ? 'true' : 'false' %>;
+      let currentNodeLock = null; // when moves are off, requests always target the node the container is on
 
       window.showResourceModal = async function () {
         const modal = document.getElementById('resource-modal');
@@ -3408,6 +3415,7 @@ volumes:
               ? (resources.storage_gb || dbConfig.storage_gb) + ' GB'
               : '-';
           selectedNode = (resources.node || dbConfig.current_node || 'hydra').toLowerCase();
+          currentNodeLock = selectedNode;
 
           // Update node cards with live metrics from nodes object
           if (resourceConfig.nodes) {
@@ -3514,6 +3522,7 @@ volumes:
 
       // Handle node card selection
       window.selectNode = function(nodeName, updateRec = true) {
+        if (!NODE_MOVE_ENABLED_UI && typeof currentNodeLock === 'string') nodeName = currentNodeLock;
         selectedNode = nodeName.toLowerCase();
         document.getElementById('target-node').value = selectedNode;
 
@@ -5572,6 +5581,7 @@ volumes:
     const STORAGE_KEY = 'hydra_tutorial_completed';
 
     // Tutorial steps configuration
+    const NODE_MOVE_ENABLED = <%= moveEnabled ? 'true' : 'false' %>;
     const tutorialSteps = [
       {
         type: 'welcome',
@@ -5637,7 +5647,7 @@ volumes:
           <p>Need more power? Click <strong>Configure</strong> to request:</p>
           <ul class="tutorial-feature-list" style="margin: 12px 0;">
             <li><i class="fas fa-arrow-up"></i> More CPU cores or RAM</li>
-            <li><i class="fas fa-bolt"></i> GPU access on Chimera/Cerberus</li>
+            ${NODE_MOVE_ENABLED ? '<li><i class="fas fa-bolt"></i> GPU access on Chimera/Cerberus</li>' : ''}
             <li><i class="fas fa-hdd"></i> Additional storage space</li>
           </ul>
           <p style="color: #6b7280; font-size: 13px; margin-top: 8px;">

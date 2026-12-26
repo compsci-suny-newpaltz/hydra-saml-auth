@@ -368,6 +368,12 @@ module.exports = {
   enabledNodeNames() {
     return Object.keys(this.nodes).filter(n => this.isNodeEnabled(n));
   },
+  // Students moving their own container between machines (GPU migration, move back
+  // to Hydra). Off unless NODE_MIGRATION_ENABLED=true; resource changes on the
+  // current node are unaffected.
+  nodeMoveEnabled() {
+    return process.env.NODE_MIGRATION_ENABLED === 'true';
+  },
   disabledNodeNames() {
     return Object.keys(this.nodes).filter(n => this.nodes[n].disabled);
   },

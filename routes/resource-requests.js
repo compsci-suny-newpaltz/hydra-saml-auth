@@ -536,6 +536,9 @@ router.post('/', async (req, res) => {
         // Get current config to determine request type
         const containerConfig = await getOrCreateContainerConfig(username, `student-${username}`);
         let requestType = 'new_container';
+        if (containerConfig.current_node !== target_node && !resourceConfig.nodeMoveEnabled()) {
+            return res.status(403).json({ error: 'Moving containers between machines is currently disabled. You can still change CPU, RAM and storage on your current node.' });
+        }
         if (containerConfig.current_node !== target_node) {
             requestType = 'migration';
         } else if (requestedMemory !== containerConfig.memory_gb ||

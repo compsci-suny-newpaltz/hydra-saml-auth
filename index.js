@@ -880,7 +880,7 @@ const ensureAuthenticated = (req, res, next) => {
       };
       // Roles: admin (ADMIN_USERS / whitelist admin) vs faculty vs ta vs student — see middleware/roles.js
       const roles = await resolveRoles(req.user);
-      res.render('dashboard', { user: viewUser, baseUrl: BASE_URL, isAdmin: roles.isAdmin, isFaculty: roles.isFaculty, role: roles.role, disabledNodes: resourceConfig.disabledNodeNames() });
+      res.render('dashboard', { user: viewUser, baseUrl: BASE_URL, isAdmin: roles.isAdmin, isFaculty: roles.isFaculty, role: roles.role, disabledNodes: resourceConfig.disabledNodeNames(), nodeMoveEnabled: resourceConfig.nodeMoveEnabled() });
     });
 
     // Cluster status page (public, Bloomberg terminal style)

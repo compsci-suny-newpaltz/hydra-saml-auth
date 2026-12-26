@@ -1221,6 +1221,10 @@ router.post('/migrate', async (req, res) => {
             return res.status(401).json({ success: false, message: 'Not authenticated' });
         }
 
+        if (!require('../config/resources').nodeMoveEnabled()) {
+            return res.status(403).json({ success: false, message: 'Moving containers between machines is currently disabled.' });
+        }
+
         const username = String(req.user.email).split('@')[0];
         const { target_node } = req.body;
 
